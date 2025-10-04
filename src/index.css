@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Better text selection */
+  ::selection {
+    @apply bg-blue-600 text-white;
+  }
+
+  /* Strong, accessible focus outlines */
+  :focus-visible {
+    @apply outline-none ring-2 ring-blue-500 ring-offset-2 ring-offset-white;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Reduced motion-friendly defaults */
+@media (prefers-reduced-motion: reduce) {
+  *:not([data-allow-motion]) {
+    @apply transition-none animate-none;
+  }
+}
+
+/* Nicer scrollbars (supported browsers) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #93c5fd transparent; /* tailwind blue-300 */
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(59, 130, 246, 0.55); /* blue-500 w/ opacity */
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* helpful utilities */
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-900 to-blue-600;
+  }
+
+  .glass {
+    @apply bg-white/70 backdrop-blur-md; /* subtle glass effect */
+  }
+
+  .shadow-elevated {
+    @apply shadow-lg hover:shadow-xl transition-shadow;
+  }
+}
